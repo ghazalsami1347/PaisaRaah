@@ -127,7 +127,6 @@ export function Enquiry({ t, lang, config, privacy, successArt }: {
         <p className="kicker"><span aria-hidden="true">✳</span>{q.eyebrow}</p>
         <h2 id="enquiry-title">{q.title}</h2>
         <p>{q.intro}</p>
-        <div className="enquiry-swipe" aria-hidden="true"><span>›</span></div>
       </div>
       <div className="enquiry-panel">
         {!enabled ? <div className="enquiry-closed"><h3>{q.disabled}</h3><a href={privacy}>{q.privacyLink}</a></div> :

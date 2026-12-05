@@ -124,8 +124,6 @@ h3 { line-height: 1.02; }
 .enquiry-intro { position: relative; }
 .enquiry-intro h2 { color: var(--yellow); }
 .enquiry-intro h2 + p { margin-top: 1.35rem; max-width: 20rem; }
-.enquiry-swipe { display: grid; width: clamp(9rem, 20vw, 17rem); height: clamp(4rem, 6vw, 6rem); margin-top: 1.25rem; margin-left: 14%; border-radius: 0 0 45% 48%; border-bottom: .27rem solid var(--yellow); justify-content: end; align-content: end; color: var(--yellow); transform: rotate(-9deg); }
-.enquiry-swipe span { font-size: 3rem; line-height: .6; transform: rotate(12deg) translate(.7rem, .23rem); }
 .enquiry-panel { color: var(--purple); background: var(--yellow); border: 1px solid var(--yellow); padding: clamp(1.12rem, 3.6vw, 2.85rem); box-shadow: .55rem .55rem 0 #130b2d; }
 .enquiry-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; list-style: none; padding: 0; margin-bottom: 2rem; }
 .enquiry-progress li { display: flex; align-items: center; gap: .5rem; padding-block: .2rem .67rem; border-bottom: 1px solid #33207555; font-size: .85rem; line-height: 1.35; }
@@ -200,8 +198,7 @@ h3 { line-height: 1.02; }
 .calculator-control input[type='number'] { min-width: 0; width: clamp(6rem, 12vw, 8.1rem); padding: .49rem .65rem; appearance: textfield; border: 1px solid #d7bbffa0; border-radius: .18rem; background: #160f3473; color: var(--paper); text-align: end; }
 .calculator-control input[type='number']::-webkit-inner-spin-button { appearance: none; }
 .calculator-control input[type='range'] { display: block; width: 100%; height: 2.75rem; accent-color: var(--yellow); cursor: pointer; }
-.calculator-output { min-width: 0; position: relative; background: var(--yellow); color: var(--ink); padding: clamp(1.25rem, 4.2vw, 3.4rem); border-bottom: .55rem solid transparent; background-clip: padding-box; }
-.calculator-output::after { content: ''; position: absolute; right: 0; bottom: -.56rem; left: 0; height: .57rem; background: conic-gradient(from 135deg at 50% 0%, transparent 0 270deg, var(--yellow) 270deg) 0 0 / .95rem 100%; pointer-events: none; }
+.calculator-output { min-width: 0; background: var(--yellow); color: var(--ink); padding: clamp(1.25rem, 4.2vw, 3.4rem); }
 .calculator-output dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .95rem; }
 .calculator-output dl div:first-child { grid-column: 1 / -1; padding-bottom: .95rem; border-bottom: 1px dashed #19112e9e; }
 .calculator-output dt { font-size: .82rem; font-weight: 800; line-height: 1.35; }
@@ -343,7 +340,6 @@ h3 { line-height: 1.02; }
   .enquiry-layout { gap: 1.65rem; }
   .enquiry-intro h2 { white-space: normal; }
   .enquiry-intro h2 + p { margin-top: 1rem; }
-  .enquiry-swipe { display: none; }
   .enquiry-panel { box-shadow: .32rem .32rem 0 #130b2d; }
   .enquiry-progress { margin-bottom: 1.2rem; }
   .enquiry-progress li { gap: .26rem; font-size: .76rem; }
