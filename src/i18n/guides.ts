@@ -26,7 +26,7 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'Personal loan EMI calculator',
       title: 'Personal Loan EMI Calculator in India',
       label: 'Personal loan EMI calculator',
-      summary: 'Enter a loan amount, annual interest rate and term in months to estimate monthly EMI, total interest and total repayment in rupees.',
+      summary: 'Estimate your monthly EMI, interest and total repayment. Compare a ₹1 lakh personal loan over 12, 24 and 36 months, or enter your own figures.',
       sections: [
         ['How to enter an example', 'Enter the amount you want to model in rupees, the annual interest rate as a percentage and the term in months. For a two-year loan, enter 24 months. Adjust one input at a time to see how it changes both the instalment and the total repayment.'],
         ['How the calculator works', 'EMI means equated monthly instalment. For a reducing-balance loan with a fixed monthly interest rate, interest is based on what you still owe. Each payment covers that month’s interest and reduces part of the balance. At zero interest, the monthly instalment is the loan amount divided by the number of months.'],
@@ -38,7 +38,7 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'Personal loan interest rates, APR and fees',
       title: 'Personal Loan Interest Rates, APR and Fees',
       label: 'Personal loan rates and fees',
-      summary: 'Understand annual interest, APR, processing fees and total repayment so you know what to compare when reviewing a personal loan offer in India.',
+      summary: 'Compare personal loan interest, APR and fees. See what reaches your account after a processing fee and what to look for in a Key Facts Statement.',
       sections: [
         ['Why rates can differ', 'The available interest rate depends on the lender, its offer and how it assesses your eligibility. For a comparison you can use, ask each lender for a quote based on the same amount and repayment term. Find out if the rate is fixed or can change.'],
         ['Annual interest rate and APR', 'The annual interest rate helps determine interest on the balance. APR describes the annualised cost of credit and can include fees and other applicable charges. Read the rates alongside the lender’s written cost breakdown and repayment schedule.'],
@@ -64,7 +64,7 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'पर्सनल लोन ईएमआई कैलकुलेटर',
       title: 'पर्सनल लोन ईएमआई कैलकुलेटर',
       label: 'पर्सनल लोन ईएमआई कैलकुलेटर',
-      summary: 'लोन की राशि, सालाना ब्याज और महीनों की संख्या डालकर रुपये में मासिक किस्त, कुल ब्याज और कुल भुगतान का अनुमान लगाएँ।',
+      summary: '₹1 लाख के पर्सनल लोन की 12, 24 और 36 महीनों की किस्तें देखें। अपनी रकम, ब्याज और अवधि डालकर कुल ब्याज और भुगतान का अनुमान लगाएँ।',
       sections: [
         ['अपना उदाहरण कैसे डालें?', 'रुपये में लोन की रकम, प्रतिशत में सालाना ब्याज और महीनों में अवधि भरें। दो साल के लिए 24 महीने डालें। एक बार में एक आंकड़ा बदलकर देखें कि मासिक किस्त और कुल भुगतान पर क्या असर पड़ता है।'],
         ['कैलकुलेटर कैसे हिसाब लगाता है?', 'ईएमआई का मतलब बराबर मासिक किस्त है। स्थिर दर वाले लोन में घटती शेष राशि पर ब्याज उस रकम पर लगता है जो चुकाना बाकी है। हर किस्त से उस महीने का ब्याज और मूल रकम का एक हिस्सा चुकता होता है। ब्याज शून्य हो तो मासिक किस्त निकालने के लिए रकम को महीनों से बाँटें।'],
@@ -87,4 +87,62 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
   },
 };
 
-export const loanFactsUrl = 'https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12663';
+export const emiComparisons = {
+  en: {
+    heading: '₹1 lakh personal loan EMI by tenure',
+    intro: 'This example uses 12% annual interest. Select a term to load it into the calculator.',
+    columns: ['Loan term', 'Monthly EMI', 'Total interest'],
+    term: (months: number) => `${months} months`,
+    useTerm: (months: number) => `Calculate a ₹1 lakh loan at 12% over ${months} months`,
+    note: 'Figures are rounded and exclude fees and taxes. The rate is illustrative.',
+    video: 'Watch the 25-second Hindi example',
+  },
+  hi: {
+    heading: '₹1 लाख के लोन की मासिक किस्त',
+    intro: 'इस उदाहरण में सालाना ब्याज 12% है। कैलकुलेटर में उदाहरण भरने के लिए अवधि चुनें।',
+    columns: ['अवधि', 'मासिक किस्त', 'कुल ब्याज'],
+    term: (months: number) => `${months} महीने`,
+    useTerm: (months: number) => `₹1 लाख, 12% सालाना ब्याज, ${months} महीनों का हिसाब लगाएँ`,
+    note: 'रकम नज़दीकी रुपये में दिखाई गई है। इसमें शुल्क और टैक्स शामिल नहीं हैं। ब्याज दर सिर्फ़ उदाहरण है।',
+    video: '25 सेकंड में समझें कि अवधि से किस्त कैसे बदलती है',
+  },
+} satisfies Record<Lang, {
+  heading: string; intro: string; columns: [string, string, string]; term: (months: number) => string;
+  useTerm: (months: number) => string; note: string; video: string;
+}>;
+
+export const loanFeeExamples = {
+  en: {
+    heading: 'How a processing fee changes what you receive',
+    intro: 'Suppose a lender approves ₹1 lakh and deducts a 2% processing fee upfront. Here is what reaches your account, before any taxes or other charges.',
+    labels: ['Approved loan', 'Processing fee deducted', 'Amount you receive'],
+    takeaway: 'In this example, the repayment schedule is based on ₹1 lakh and you receive ₹98,000. Check the net amount and the APR alongside the EMI when comparing offers.',
+    checklistHeading: 'What to check in a Key Facts Statement',
+    checklist: [
+      'Amount you’ll receive after deductions',
+      'APR and the itemised fees and charges',
+      'EMI, repayment schedule and total amount payable',
+      'Charges for late payments and early repayment, where applicable',
+    ],
+    source: 'RBI guidance on Key Facts Statements',
+  },
+  hi: {
+    heading: 'प्रोसेसिंग फ़ीस कटने पर खाते में कितना आएगा?',
+    intro: 'मान लें कि ₹1 लाख का लोन मंज़ूर हुआ और ऋणदाता ने पहले ही 2% प्रोसेसिंग फ़ीस काट ली। टैक्स और दूसरे शुल्क लगाने से पहले हिसाब ऐसा होगा।',
+    labels: ['मंज़ूर लोन', 'कटी हुई प्रोसेसिंग फ़ीस', 'खाते में आने वाली रकम'],
+    takeaway: 'इस उदाहरण में किस्तों का हिसाब ₹1 लाख पर है और खाते में ₹98,000 आते हैं। ऑफर की तुलना करते समय किस्त के साथ खाते में आने वाली रकम और APR भी देखें।',
+    checklistHeading: 'Key Facts Statement में क्या देखें?',
+    checklist: [
+      'कटौती के बाद खाते में आने वाली रकम',
+      'APR और हर शुल्क का अलग हिसाब',
+      'मासिक किस्त, भुगतान का शेड्यूल और कुल भुगतान',
+      'देर से किस्त देने या समय से पहले लोन चुकाने के शुल्क, अगर लागू हों',
+    ],
+    source: 'Key Facts Statement पर RBI की जानकारी',
+  },
+} satisfies Record<Lang, {
+  heading: string; intro: string; labels: [string, string, string]; takeaway: string;
+  checklistHeading: string; checklist: string[]; source: string;
+}>;
+
+export const loanFactsUrl = 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12663&Mode=';

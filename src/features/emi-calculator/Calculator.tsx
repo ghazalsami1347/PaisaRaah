@@ -1,7 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import type { Lang } from '../../config/site';
 import type { SiteCopy } from '../../i18n/copy';
-import { calculateEmi, rupees } from '../../lib/finance';
+import { emiComparisons } from '../../i18n/guides';
+import { calculateEmi, emiExample, rupees } from '../../lib/finance';
 import { track } from '../../lib/analytics';
 
 const controls = [
@@ -10,14 +12,29 @@ const controls = [
   { min: 1, max: 120, step: 1 },
 ] as const;
 
-export function Calculator({ t, guide, enquiryHref = '#enquiry' }: { t: SiteCopy; guide?: ReactNode; enquiryHref?: string }) {
-  const [values, setValues] = useState(['100000', '12', '24']);
+const exampleTerms = emiExample.terms.flatMap(months => {
+  const estimate = calculateEmi(emiExample.amount, emiExample.rate, months);
+  return estimate ? [{ months, ...estimate }] : [];
+});
+
+export function Calculator({ t, guide, enquiryHref = '#enquiry', exampleLang }: {
+  t: SiteCopy; guide?: ReactNode; enquiryHref?: string; exampleLang?: Lang;
+}) {
+  const [values, setValues] = useState([String(emiExample.amount), String(emiExample.rate), '24']);
+  const result = useRef<HTMLDivElement>(null);
   const q = t.emi;
+  const comparison = exampleLang && emiComparisons[exampleLang];
   const [principal, rate, months] = values.map(Number);
   const estimate = values.every(value => value.trim() !== '') && principal > 0 ? calculateEmi(principal, rate, months) : null;
 
   function setValue(index: number, value: string) {
     setValues(current => current.map((item, idx) => idx === index ? value : item));
+  }
+
+  function loadExample(months: number) {
+    setValues([String(emiExample.amount), String(emiExample.rate), String(months)]);
+    result.current?.focus();
+    track('emi_calculator_interacted');
   }
 
   return <section className="calculator section-pad" id="calculator" aria-labelledby="emi-title">
@@ -37,7 +54,7 @@ export function Calculator({ t, guide, enquiryHref = '#enquiry' }: { t: SiteCopy
               aria-label={q.slider + ' ' + q.labels[index]} onBlur={() => track('emi_calculator_interacted')} onChange={event => setValue(index, event.target.value)} />
           </div>)}
         </div>
-        <div className="calculator-output">
+        <div className="calculator-output" ref={result} tabIndex={comparison ? -1 : undefined}>
           <div aria-live="polite" aria-atomic="true">
             {estimate ? <dl><div><dt>{q.outputs[0]}</dt><dd>{rupees.format(estimate.emi)}</dd></div>
               <div><dt>{q.outputs[1]}</dt><dd>{rupees.format(estimate.interest)}</dd></div>
@@ -48,6 +65,21 @@ export function Calculator({ t, guide, enquiryHref = '#enquiry' }: { t: SiteCopy
           <a className="btn btn-yellow" href={enquiryHref} onClick={() => track('cta_clicked', { placement: 'calculator' })}>{t.explore}<ArrowUpRight aria-hidden="true" size={18}/></a>
         </div>
       </div>
+      {comparison && <section className="emi-comparison" aria-labelledby="emi-comparison-title">
+        <h3 id="emi-comparison-title">{comparison.heading}</h3>
+        <p>{comparison.intro}</p>
+        <table className="example-table" aria-labelledby="emi-comparison-title">
+          <thead><tr>{comparison.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
+          <tbody>{exampleTerms.map(({ months, emi, interest }) => <tr key={months}>
+            <th scope="row"><button type="button" onClick={() => loadExample(months)} aria-label={comparison.useTerm(months)}>
+              {comparison.term(months)}
+            </button></th>
+            <td>{rupees.format(emi)}</td>
+            <td>{rupees.format(interest)}</td>
+          </tr>)}</tbody>
+        </table>
+        <p className="example-note">{comparison.note}</p>
+      </section>}
     </div>
   </section>;
 }

@@ -190,7 +190,7 @@ export function App({ page, lang, prefix, config }: Props) {
             </div>
           </div>
         </section>
-      </> : isGuide(page) ? <LoanGuide page={page} lang={lang} home={home} path={path} action={primary('guide')}/>
+      </> : isGuide(page) ? <LoanGuide page={page} lang={lang} home={home} prefix={prefix} path={path} action={primary('guide')}/>
       : <article className="legal section-pad">
         <div className="wrap legal-inner">
           <Breadcrumb lang={lang} home={home} current={t.footer.legal[legalPages.indexOf(page)]}/>

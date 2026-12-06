@@ -3,14 +3,22 @@ import { Breadcrumb } from './Breadcrumb';
 import { guidePages, type GuidePage, type Lang, type Page } from '../config/site';
 import { Calculator } from '../features/emi-calculator/Calculator';
 import { copy } from '../i18n/copy';
-import { guides, loanFactsUrl } from '../i18n/guides';
+import { emiComparisons, guides, loanFactsUrl, loanFeeExamples } from '../i18n/guides';
+import { rupees } from '../lib/finance';
 
-export function LoanGuide({ page, lang, home, path, action }: {
-  page: GuidePage; lang: Lang; home: string; path: (page: Page) => string; action: ReactNode;
+const approvedLoan = 100_000;
+const processingFee = 2_000;
+const feeExampleAmounts = [approvedLoan, processingFee, approvedLoan - processingFee];
+const videoPath = 'assets/video/personal-loan-emi-hindi';
+
+export function LoanGuide({ page, lang, home, prefix, path, action }: {
+  page: GuidePage; lang: Lang; home: string; prefix: string; path: (page: Page, language?: Lang) => string; action: ReactNode;
 }) {
   const guide = guides[lang][page];
   const t = copy[lang];
   const isCalculator = page === 'personal-loan-emi-calculator';
+  const isRates = page === 'personal-loan-interest-rates';
+  const fees = loanFeeExamples[lang];
   return <article className="guide">
     <header className="guide-opening">
       <div className="wrap">
@@ -20,13 +28,38 @@ export function LoanGuide({ page, lang, home, path, action }: {
         {page === 'personal-loan-enquiry' && action}
       </div>
     </header>
-    {isCalculator && <Calculator t={t} enquiryHref={home + '#enquiry'}/>}
+    {isCalculator && <Calculator t={t} enquiryHref={home + '#enquiry'} exampleLang={lang}/>}
     <div className="wrap section-pad guide-layout">
       <div className="guide-text">
+        {isCalculator && (lang === 'hi' ? <section className="guide-video" id="emi-video" aria-labelledby="emi-video-title">
+          <video controls playsInline preload="none" width="720" height="1280" poster={prefix + videoPath + '.webp'}
+            aria-labelledby="emi-video-title" aria-describedby="emi-video-description">
+            <source src={prefix + videoPath + '.mp4'} type="video/mp4"/>
+          </video>
+          <div>
+            <h2 id="emi-video-title">{emiComparisons.hi.video}</h2>
+            <p id="emi-video-description">₹1 लाख और 12% सालाना ब्याज पर तीन अलग-अलग अवधियों की किस्त देखें। सभी आँकड़े ऊपर की तालिका में भी हैं।</p>
+            <a href={prefix + videoPath + '.mp4'} download>वीडियो डाउनलोड करें</a>
+          </div>
+        </section> : <p className="guide-video-link"><a href={path(page, 'hi') + '#emi-video'}>{emiComparisons.en.video}</a></p>)}
         {guide.sections.map(([heading, text]) => <section key={heading}><h2>{heading}</h2><p>{text}</p></section>)}
-        {page === 'personal-loan-interest-rates' && <p className="guide-reference">
-          <a href={loanFactsUrl}>{lang === 'hi' ? 'Key Facts Statement पर RBI की जानकारी' : 'RBI guidance on Key Facts Statements'}</a>
-        </p>}
+        {isRates && <>
+          <section aria-labelledby="loan-fee-example">
+            <h2 id="loan-fee-example">{fees.heading}</h2>
+            <p>{fees.intro}</p>
+            <table className="example-table fee-example" aria-labelledby="loan-fee-example">
+              <tbody>{fees.labels.map((label, index) => <tr key={label}>
+                <th scope="row">{label}</th><td>{rupees.format(feeExampleAmounts[index])}</td>
+              </tr>)}</tbody>
+            </table>
+            <p>{fees.takeaway}</p>
+          </section>
+          <section>
+            <h2>{fees.checklistHeading}</h2>
+            <ul className="guide-checklist">{fees.checklist.map(item => <li key={item}>{item}</li>)}</ul>
+            <p className="guide-reference"><a href={loanFactsUrl}>{fees.source}</a></p>
+          </section>
+        </>}
       </div>
       <aside className="guide-related" aria-labelledby="related-guides">
         <h2 id="related-guides">{lang === 'hi' ? 'और जानकारी' : 'Read next'}</h2>
@@ -35,7 +68,7 @@ export function LoanGuide({ page, lang, home, path, action }: {
           <li><a href={path('disclosures')}>{t.footer.legal[2]}</a></li>
           <li><a href={path('privacy')}>{t.footer.legal[0]}</a></li>
         </ul>
-        {page === 'personal-loan-interest-rates' && action}
+        {isRates && action}
       </aside>
     </div>
   </article>;
