@@ -158,7 +158,11 @@ export function App({ page, lang, prefix, config }: Props) {
         <section className="process section-pad" id="how-it-works" aria-labelledby="process-title">
           <div className="wrap process-layout">
             <div className="process-copy"><Kicker>{t.process.eyebrow}</Kicker><h2 id="process-title">{t.process.title}</h2><span className="process-arrow" aria-hidden="true">↘</span>
-              <a className="resource-link" href={path('personal-loan-enquiry')}>{guides[lang]['personal-loan-enquiry'].label}<ArrowUpRight size={15} aria-hidden="true"/></a>
+              <ul className="process-resources">
+                {(['personal-loan-enquiry', 'personal-loan-documents'] as const).map(guide => <li key={guide}>
+                  <a className="resource-link" href={path(guide)}>{guides[lang][guide].label}<ArrowUpRight size={15} aria-hidden="true"/></a>
+                </li>)}
+              </ul>
             </div>
             <ol>{t.process.steps.map(([title, body], index) => <li key={title}>
               <span className="process-numeral" aria-hidden="true">0{index + 1}</span>

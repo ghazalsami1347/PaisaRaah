@@ -14,7 +14,7 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'How to enquire about a personal loan in India',
       title: 'Personal Loan Enquiry in India',
       label: 'Personal loan enquiry guide',
-      summary: 'See what you need to send a personal loan enquiry, what happens on a callback and what to ask before you decide to apply.',
+      summary: 'See how to send a personal loan enquiry with PaisaRaah, what happens on the callback and what to ask before applying to a lender.',
       sections: [
         ['What you need to send an enquiry', 'Enter your name and an Indian mobile number where you can be reached. Add an email address if you want another way to hear back. Read the Privacy Policy and give consent for this enquiry before submitting. You can send it without an email address.'],
         ['What happens on the callback', 'The PaisaRaah team can discuss available loan options and what you’re looking for. Have a rough amount in mind and think about a monthly payment you could keep up with. Ask for the lender’s name, the annual rate, APR where applicable, fees, how much you would receive and the total repayment.'],
@@ -26,10 +26,10 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'Personal loan EMI calculator',
       title: 'Personal Loan EMI Calculator in India',
       label: 'Personal loan EMI calculator',
-      summary: 'Estimate your monthly EMI, interest and total repayment. Compare a ₹1 lakh personal loan over 12, 24 and 36 months, or enter your own figures.',
+      summary: 'Use the PaisaRaah EMI calculator to estimate your monthly personal loan instalment, total interest and repayment. Try the ₹1 lakh example or enter your own figures.',
       sections: [
         ['How to enter an example', 'Enter the amount you want to model in rupees, the annual interest rate as a percentage and the term in months. For a two-year loan, enter 24 months. Adjust one input at a time to see how it changes both the instalment and the total repayment.'],
-        ['How the calculator works', 'EMI means equated monthly instalment. For a reducing-balance loan with a fixed monthly interest rate, interest is based on what you still owe. Each payment covers that month’s interest and reduces part of the balance. At zero interest, the monthly instalment is the loan amount divided by the number of months.'],
+        ['How to calculate personal loan EMI', 'EMI means equated monthly instalment. For a fixed-rate loan on a reducing balance, the formula is EMI = P × r ÷ [1 − (1 + r)⁻ⁿ]. P is the loan amount, n is the number of monthly instalments and r is the annual percentage interest rate divided by 1,200. At zero interest, divide the loan amount by the number of months.'],
         ['What changes with a longer term', 'For the same amount and a positive fixed rate, spreading repayments over more months generally reduces the monthly instalment and increases the total interest. Compare the monthly amount with the total cost so you can see the trade-off.'],
         ['How to use a lender’s quote', 'Use the quoted annual interest rate for this estimate. APR is an annualised measure of cost that can include charges, so compare it using the lender’s disclosure. This calculator excludes fees and taxes. Check the actual repayment schedule and total payable before deciding.'],
       ],
@@ -46,13 +46,24 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
         ['Compare what you receive and what you repay', 'Line up the amount you would receive, monthly EMI, term and total repayment. Ask for the lender’s Key Facts Statement where applicable. Use the calculator to see how changes in rate and term could affect your budget, then check the lender’s actual schedule before accepting.'],
       ],
     },
+    'personal-loan-documents': {
+      heading: 'Personal loan documents for salaried employees',
+      title: 'Personal Loan Documents for Salaried Employees',
+      label: 'Personal loan documents checklist',
+      summary: 'Applying for a personal loan in India? Salaried employees may be asked for identity and address proof, recent salary slips and bank statements that show salary credits.',
+      sections: [
+        ['How many salary slips and bank statements do you need?', 'Ask the lender for its current checklist before downloading statements or requesting older payslips. The number of months can vary by lender and application type. Check whether the account statement needs to show monthly salary credits.'],
+        ['What if you’ve recently changed jobs?', 'Ask which employment and income documents the lender accepts for a recent job change. If you have only one payslip from your new employer, confirm whether the lender needs earlier payslips or separate employment proof.'],
+        ['Do you need documents to enquire with PaisaRaah?', 'To request a callback, share your name, Indian mobile number and contact consent. Email is optional. If you later apply, confirm the lender’s official channel and share any required documents directly through it.'],
+      ],
+    },
   },
   hi: {
     'personal-loan-enquiry': {
       heading: 'भारत में पर्सनल लोन के बारे में कैसे पूछें?',
       title: 'भारत में पर्सनल लोन की पूछताछ',
       label: 'पर्सनल लोन की पूछताछ',
-      summary: 'जानें कि पर्सनल लोन की पूछताछ में क्या देना है, कॉलबैक पर क्या होगा और आवेदन करने से पहले कौन-से सवाल पूछें।',
+      summary: 'जानें कि PaisaRaah पर पर्सनल लोन की पूछताछ कैसे भेजें, कॉल पर क्या होगा और ऋणदाता को आवेदन देने से पहले क्या पूछें।',
       sections: [
         ['पूछताछ भेजने के लिए क्या चाहिए?', 'अपना नाम और वह भारतीय मोबाइल नंबर दें जिस पर आपसे बात हो सके। चाहें तो ईमेल पता भी दें। गोपनीयता नीति पढ़ें, इस पूछताछ के लिए संपर्क की सहमति दें और फ़ॉर्म भेजें। ईमेल के बिना भी पूछताछ भेज सकते हैं।'],
         ['फ़ोन पर क्या पूछें?', 'PaisaRaah की टीम उपलब्ध विकल्पों और आपकी ज़रूरत के बारे में बात कर सकती है। अंदाज़ा रखें कि कितनी रकम चाहिए और हर महीने कितनी किस्त दे पाएँगे। ऋणदाता का नाम, सालाना ब्याज, लागू APR, शुल्क, खाते में आने वाली रकम और कुल भुगतान पूछें।'],
@@ -64,10 +75,10 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'पर्सनल लोन ईएमआई कैलकुलेटर',
       title: 'पर्सनल लोन ईएमआई कैलकुलेटर',
       label: 'पर्सनल लोन ईएमआई कैलकुलेटर',
-      summary: '₹1 लाख के पर्सनल लोन की 12, 24 और 36 महीनों की किस्तें देखें। अपनी रकम, ब्याज और अवधि डालकर कुल ब्याज और भुगतान का अनुमान लगाएँ।',
+      summary: 'PaisaRaah के ईएमआई कैलकुलेटर पर ₹1 लाख के पर्सनल लोन की मासिक किस्त देखें। अपनी रकम, ब्याज और अवधि डालकर कुल ब्याज और भुगतान का अनुमान लगाएँ।',
       sections: [
         ['अपना उदाहरण कैसे डालें?', 'रुपये में लोन की रकम, प्रतिशत में सालाना ब्याज और महीनों में अवधि भरें। दो साल के लिए 24 महीने डालें। एक बार में एक आंकड़ा बदलकर देखें कि मासिक किस्त और कुल भुगतान पर क्या असर पड़ता है।'],
-        ['कैलकुलेटर कैसे हिसाब लगाता है?', 'ईएमआई का मतलब बराबर मासिक किस्त है। स्थिर दर वाले लोन में घटती शेष राशि पर ब्याज उस रकम पर लगता है जो चुकाना बाकी है। हर किस्त से उस महीने का ब्याज और मूल रकम का एक हिस्सा चुकता होता है। ब्याज शून्य हो तो मासिक किस्त निकालने के लिए रकम को महीनों से बाँटें।'],
+        ['पर्सनल लोन की ईएमआई कैसे निकालें?', 'ईएमआई का मतलब बराबर मासिक किस्त है। घटती बकाया रकम पर स्थिर ब्याज दर हो तो फ़ॉर्मूला है EMI = P × r ÷ [1 − (1 + r)⁻ⁿ]। P लोन की रकम है, n मासिक किस्तों की संख्या है और r सालाना ब्याज दर के प्रतिशत को 1,200 से भाग देने पर मिलता है। ब्याज शून्य हो तो लोन की रकम को महीनों से बाँटें।'],
         ['लंबी अवधि का क्या असर होता है?', 'रकम और स्थिर ब्याज दर समान हों, तो ज़्यादा महीनों में चुकाने से मासिक किस्त अक्सर घटती है और कुल ब्याज बढ़ता है। हर महीने की किस्त और पूरे लोन की लागत दोनों देखकर फ़ैसला करें।'],
         ['ऋणदाता का ऑफर कैसे देखें?', 'अनुमान के लिए ऋणदाता की बताई सालाना ब्याज दर डालें। APR में शुल्क भी शामिल हो सकते हैं। इसकी तुलना ऋणदाता की लिखित जानकारी से करें। कैलकुलेटर में शुल्क और टैक्स शामिल नहीं हैं। स्वीकार करने से पहले असली किस्तों का शेड्यूल और कुल भुगतान देखें।'],
       ],
@@ -84,6 +95,42 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
         ['कितना मिलेगा और कितना लौटाना होगा?', 'खाते में आने वाली रकम, मासिक किस्त, अवधि और कुल भुगतान की तुलना करें। लागू होने पर ऋणदाता से Key Facts Statement माँगें। कैलकुलेटर में ब्याज और अवधि बदलकर बजट का अंदाज़ा लगाएँ, फिर स्वीकार करने से पहले ऋणदाता का वास्तविक भुगतान शेड्यूल देखें।'],
       ],
     },
+    'personal-loan-documents': {
+      heading: 'नौकरीपेशा लोगों के पर्सनल लोन के दस्तावेज़',
+      title: 'नौकरीपेशा लोगों के लिए पर्सनल लोन के दस्तावेज़',
+      label: 'पर्सनल लोन के दस्तावेज़ों की सूची',
+      summary: 'भारत में पर्सनल लोन के लिए नौकरीपेशा लोगों से पहचान और पते का प्रमाण, हाल की सैलरी स्लिप और सैलरी जमा दिखाने वाला बैंक स्टेटमेंट माँगा जा सकता है।',
+      sections: [
+        ['कितने महीनों की सैलरी स्लिप और बैंक स्टेटमेंट चाहिए?', 'बैंक स्टेटमेंट निकालने या पुरानी सैलरी स्लिप माँगने से पहले ऋणदाता से उसकी सूची लें। कितने महीनों के दस्तावेज़ चाहिए, यह ऋणदाता और आवेदन के प्रकार पर निर्भर करता है। पूछें कि स्टेटमेंट में हर महीने की सैलरी जमा दिखनी चाहिए या नहीं।'],
+        ['अगर आपने हाल में नौकरी बदली है तो?', 'ऋणदाता से पूछें कि नई नौकरी के लिए आय और नौकरी के कौन-से प्रमाण मान्य हैं। अगर नए नियोक्ता की सिर्फ़ एक सैलरी स्लिप है, तो पूछें कि पिछली नौकरी की स्लिप या नौकरी का अलग प्रमाण भी चाहिए या नहीं।'],
+        ['क्या PaisaRaah पर पूछताछ के लिए दस्तावेज़ चाहिए?', 'कॉलबैक के लिए अपना नाम, भारतीय मोबाइल नंबर और संपर्क की सहमति दें। ईमेल देना वैकल्पिक है। बाद में आवेदन करें तो ऋणदाता का आधिकारिक माध्यम जाँचकर ज़रूरी दस्तावेज़ वहीं भेजें।'],
+      ],
+    },
+  },
+};
+
+export const loanDocumentChecklist: Record<Lang, { heading: string; items: [string, string][]; sources: string; lenderLinks: string }> = {
+  en: {
+    heading: 'Personal loan document checklist',
+    items: [
+      ['Identity and address proof', 'Check what the lender accepts. Options may include a passport, driving licence or voter ID.'],
+      ['Salary slips', 'Gather recent payslips and check the period the lender asks for.'],
+      ['Bank statements', 'Use the account where your salary is deposited if the lender asks to verify salary credits.'],
+      ['Other documents', 'Confirm whether the lender wants PAN, Form 16 or separate proof of employment.'],
+    ],
+    sources: 'Check lender documentation',
+    lenderLinks: 'Requirements can vary. These are official checklists from two lenders.',
+  },
+  hi: {
+    heading: 'पर्सनल लोन के दस्तावेज़ों की सूची',
+    items: [
+      ['पहचान और पते का प्रमाण', 'पूछें कि ऋणदाता किन दस्तावेज़ों को मानता है। इनमें पासपोर्ट, ड्राइविंग लाइसेंस या वोटर आईडी शामिल हो सकते हैं।'],
+      ['सैलरी स्लिप', 'हाल की स्लिप रखें और पूछें कि कितने महीनों की स्लिप चाहिए।'],
+      ['बैंक स्टेटमेंट', 'अगर ऋणदाता सैलरी जमा की जाँच करे, तो उस खाते का स्टेटमेंट दें जिसमें आपकी सैलरी आती है।'],
+      ['अन्य दस्तावेज़', 'पूछें कि PAN, फ़ॉर्म 16 या नौकरी का अलग प्रमाण चाहिए या नहीं।'],
+    ],
+    sources: 'ऋणदाता की दस्तावेज़ सूची देखें',
+    lenderLinks: 'हर ऋणदाता की सूची अलग हो सकती है। यहाँ दो ऋणदाताओं की आधिकारिक सूचियाँ हैं।',
   },
 };
 

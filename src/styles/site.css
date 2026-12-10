@@ -182,11 +182,11 @@ h3 { line-height: 1.02; }
 .process h2 { font-size: clamp(2.8rem, 6.1vw, 6.45rem); }
 .process-arrow { display: block; width: fit-content; font-family: system-ui, sans-serif; font-size: clamp(3.4rem, 8vw, 7.5rem); font-weight: 700; line-height: .8; margin-top: 1.5rem; transform: rotate(-12deg); color: var(--ink); }
 .process ol { padding: 0; list-style: none; }
-.process li { display: grid; grid-template-columns: clamp(3.2rem, 7vw, 6.45rem) minmax(0,1fr); gap: 1.1rem; border-top: 1px solid #19112eaf; padding: 1.45rem 0; }
-.process li:last-child { border-bottom: 1px solid #19112eaf; }
+.process ol li { display: grid; grid-template-columns: clamp(3.2rem, 7vw, 6.45rem) minmax(0,1fr); gap: 1.1rem; border-top: 1px solid #19112eaf; padding: 1.45rem 0; }
+.process ol li:last-child { border-bottom: 1px solid #19112eaf; }
 .process-numeral { font-family: var(--display); font-size: clamp(2.35rem, 5.4vw, 5rem); line-height: .84; letter-spacing: -.082em; font-weight: 800; }
-.process li h3 { font-size: clamp(1.42rem, 2.35vw, 2.32rem); }
-.process li p { max-width: 26rem; margin-top: .48rem; line-height: 1.55; }
+.process ol li h3 { font-size: clamp(1.42rem, 2.35vw, 2.32rem); }
+.process ol li p { max-width: 26rem; margin-top: .48rem; line-height: 1.55; }
 
 .calculator { background: var(--purple); color: var(--paper); }
 .calculator h2 { font-size: clamp(3rem, 6.7vw, 6.6rem); }
@@ -261,6 +261,7 @@ h3 { line-height: 1.02; }
 
 .resource-link { display: inline-flex; width: fit-content; min-height: 2.75rem; align-items: center; gap: .36rem; margin-top: .5rem; text-decoration: underline; text-underline-offset: .23em; font-weight: 800; font-size: .86rem; line-height: 1.35; }
 .resource-link svg { flex: none; }
+.process-resources { margin: 0; padding: 0; list-style: none; }
 .calculator .resource-link { color: var(--yellow); }
 .breadcrumb ol { display: flex; flex-wrap: wrap; gap: .25rem .62rem; align-items: center; padding: 0; list-style: none; font-size: .83rem; font-weight: 750; }
 .breadcrumb a { display: inline-flex; min-height: 2.75rem; align-items: center; text-decoration: underline; text-underline-offset: .21em; }
@@ -377,7 +378,7 @@ h3 { line-height: 1.02; }
   .life-aside { grid-column: 1 / -1; grid-row: 3; font-size: .91rem; }
   .life-grid figcaption span { font-size: .66rem; letter-spacing: .07em; }
   .process-arrow { display: none; }
-  .process li { grid-template-columns: 3.2rem minmax(0,1fr); gap: .75rem; padding-block: 1.15rem; }
+  .process ol li { grid-template-columns: 3.2rem minmax(0,1fr); gap: .75rem; padding-block: 1.15rem; }
   .calculator-layout { margin-top: 1.5rem; }
   .calculator-inputs { padding: .8rem 0 .45rem; }
   .faq h2 { max-width: none; }

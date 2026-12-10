@@ -26,7 +26,7 @@ for (const lang of languages) {
     const prefix = '../'.repeat(depth) || './';
     const home = page === 'home';
     const { name, description, label } = page === 'home' ? {
-      name: lang === 'en' ? 'Explore Personal Loan Options in India' : 'भारत में पर्सनल लोन के विकल्प जानें',
+      name: lang === 'en' ? 'Personal Loan Enquiry & EMI Calculator' : 'पर्सनल लोन की पूछताछ और ईएमआई कैलकुलेटर',
       description: t.hero.body,
       label: homeLabel(lang),
     } : isGuide(page) ? {
@@ -38,8 +38,12 @@ for (const lang of languages) {
       description: policies[lang][page].summary,
       label: t.footer.legal[legalPages.indexOf(page)],
     };
-    const title = name + ' | PaisaRaah';
+    const title = home ? 'PaisaRaah | ' + name : name + ' | PaisaRaah';
     const canonical = config.siteUrl ? absolute(path) : '';
+    const organization = home && lang === 'en' && canonical ? {
+      '@type': 'Organization', '@id': canonical + '#organization', name: 'PaisaRaah',
+      url: canonical, logo: absolute('assets/brand/mark.png'),
+    } : null;
     const trail = !home && canonical ? {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -54,8 +58,9 @@ for (const lang of languages) {
         name: home ? 'PaisaRaah' : name,
         inLanguage: lang + '-IN',
         ...(canonical ? { url: canonical } : {}),
+        ...(organization ? { publisher: { '@id': organization['@id'] } } : {}),
         description,
-      }, ...(trail ? [trail] : [])],
+      }, ...(organization ? [organization] : []), ...(trail ? [trail] : [])],
     };
     const meta = [
       '<meta property="og:type" content="website">',

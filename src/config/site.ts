@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'hi';
 export const legalPages = ['privacy', 'terms', 'disclosures', 'contact'] as const;
-export const guidePages = ['personal-loan-enquiry', 'personal-loan-emi-calculator', 'personal-loan-interest-rates'] as const;
+export const guidePages = ['personal-loan-enquiry', 'personal-loan-emi-calculator', 'personal-loan-interest-rates', 'personal-loan-documents'] as const;
 export type LegalPage = typeof legalPages[number];
 export type GuidePage = typeof guidePages[number];
 export type Page = 'home' | LegalPage | GuidePage;

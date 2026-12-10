@@ -3,7 +3,7 @@ import { Breadcrumb } from './Breadcrumb';
 import { guidePages, type GuidePage, type Lang, type Page } from '../config/site';
 import { Calculator } from '../features/emi-calculator/Calculator';
 import { copy } from '../i18n/copy';
-import { emiComparisons, guides, loanFactsUrl, loanFeeExamples } from '../i18n/guides';
+import { emiComparisons, guides, loanDocumentChecklist, loanFactsUrl, loanFeeExamples } from '../i18n/guides';
 import { rupees } from '../lib/finance';
 
 const approvedLoan = 100_000;
@@ -18,7 +18,9 @@ export function LoanGuide({ page, lang, home, prefix, path, action }: {
   const t = copy[lang];
   const isCalculator = page === 'personal-loan-emi-calculator';
   const isRates = page === 'personal-loan-interest-rates';
+  const isDocuments = page === 'personal-loan-documents';
   const fees = loanFeeExamples[lang];
+  const documents = loanDocumentChecklist[lang];
   return <article className="guide">
     <header className="guide-opening">
       <div className="wrap">
@@ -42,7 +44,22 @@ export function LoanGuide({ page, lang, home, prefix, path, action }: {
             <a href={prefix + videoPath + '.mp4'} download>वीडियो डाउनलोड करें</a>
           </div>
         </section> : <p className="guide-video-link"><a href={path(page, 'hi') + '#emi-video'}>{emiComparisons.en.video}</a></p>)}
+        {isDocuments && <section>
+          <h2>{documents.heading}</h2>
+          <ul className="guide-checklist">{documents.items.map(([label, text]) => <li key={label}><strong>{label}.</strong> {text}</li>)}</ul>
+        </section>}
         {guide.sections.map(([heading, text]) => <section key={heading}><h2>{heading}</h2><p>{text}</p></section>)}
+        {page === 'personal-loan-enquiry' && <p className="guide-reference">
+          <a href={path('personal-loan-documents')}>{guides[lang]['personal-loan-documents'].label}</a>
+        </p>}
+        {isDocuments && <section>
+          <h2>{documents.sources}</h2>
+          <p>{documents.lenderLinks}</p>
+          <ul className="guide-checklist guide-reference">
+            <li><a href="https://www.icici.bank.in/personal-banking/loans/personal-loan/documentation">ICICI Bank</a></li>
+            <li><a href="https://www.axis.bank.in/loans/personal-loan/personal-loan-for-salaried">Axis Bank</a></li>
+          </ul>
+        </section>}
         {isRates && <>
           <section aria-labelledby="loan-fee-example">
             <h2 id="loan-fee-example">{fees.heading}</h2>
