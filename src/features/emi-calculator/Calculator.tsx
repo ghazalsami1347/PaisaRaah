@@ -10,7 +10,7 @@ const maxLoanAmount = 500_000;
 const formattedLimit = rupees.format(maxLoanAmount);
 const controls = [
   { min: 1000, max: maxLoanAmount, step: 1000 },
-  { min: 0, max: 50, step: 0.1 },
+  { min: 0, max: 50, step: 0.01 },
   { min: 1, max: 120, step: 1 },
 ] as const;
 

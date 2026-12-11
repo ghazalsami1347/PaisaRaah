@@ -4,12 +4,13 @@ import { guidePages, type GuidePage, type Lang, type Page } from '../config/site
 import { Calculator } from '../features/emi-calculator/Calculator';
 import { copy } from '../i18n/copy';
 import { emiComparisons, guides, loanDocumentChecklist, loanFactsUrl, loanFeeExamples } from '../i18n/guides';
-import { rupees } from '../lib/finance';
+import { emiExample, rupees } from '../lib/finance';
 
 const approvedLoan = 100_000;
 const processingFee = 2_000;
 const feeExampleAmounts = [approvedLoan, processingFee, approvedLoan - processingFee];
 const videoPath = 'assets/video/personal-loan-emi-hindi';
+const videoVersion = '?rate=' + emiExample.rate;
 
 export function LoanGuide({ page, lang, home, prefix, path, action }: {
   page: GuidePage; lang: Lang; home: string; prefix: string; path: (page: Page, language?: Lang) => string; action: ReactNode;
@@ -34,14 +35,14 @@ export function LoanGuide({ page, lang, home, prefix, path, action }: {
     <div className="wrap section-pad guide-layout">
       <div className="guide-text">
         {isCalculator && (lang === 'hi' ? <section className="guide-video" id="emi-video" aria-labelledby="emi-video-title">
-          <video controls playsInline preload="none" width="720" height="1280" poster={prefix + videoPath + '.webp'}
+          <video controls playsInline preload="none" width="720" height="1280" poster={prefix + videoPath + '.webp' + videoVersion}
             aria-labelledby="emi-video-title" aria-describedby="emi-video-description">
-            <source src={prefix + videoPath + '.mp4'} type="video/mp4"/>
+            <source src={prefix + videoPath + '.mp4' + videoVersion} type="video/mp4"/>
           </video>
           <div>
             <h2 id="emi-video-title">{emiComparisons.hi.video}</h2>
-            <p id="emi-video-description">₹1 लाख और 12% सालाना ब्याज पर तीन अलग-अलग अवधियों की किस्त देखें। सभी आँकड़े ऊपर की तालिका में भी हैं।</p>
-            <a href={prefix + videoPath + '.mp4'} download>वीडियो डाउनलोड करें</a>
+            <p id="emi-video-description">₹1 लाख और {emiExample.rate}% सालाना ब्याज पर तीन अलग-अलग अवधियों की किस्त देखें। सभी आँकड़े ऊपर की तालिका में भी हैं।</p>
+            <a href={prefix + videoPath + '.mp4' + videoVersion} download>वीडियो डाउनलोड करें</a>
           </div>
         </section> : <p className="guide-video-link"><a href={path(page, 'hi') + '#emi-video'}>{emiComparisons.en.video}</a></p>)}
         {isDocuments && <section>

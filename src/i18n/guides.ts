@@ -1,4 +1,5 @@
 import type { GuidePage, Lang } from '../config/site';
+import { emiExample } from '../lib/finance';
 
 type GuideCopy = {
   heading: string;
@@ -137,10 +138,10 @@ export const loanDocumentChecklist: Record<Lang, { heading: string; items: [stri
 export const emiComparisons = {
   en: {
     heading: '₹1 lakh personal loan EMI by tenure',
-    intro: 'This example uses 12% annual interest. Select a term to load it into the calculator.',
+    intro: `This example uses ${emiExample.rate}% annual interest. Select a term to load it into the calculator.`,
     columns: ['Loan term', 'Monthly EMI', 'Total interest'],
     term: (months: number) => `${months} months`,
-    useTerm: (months: number) => `Calculate a ₹1 lakh loan at 12% over ${months} months`,
+    useTerm: (months: number) => `Calculate a ₹1 lakh loan at ${emiExample.rate}% over ${months} months`,
     note: 'Figures are rounded and exclude fees and taxes. The rate is illustrative.',
     video: 'Watch the 25-second Hindi example',
     smallerLoan: {
@@ -152,10 +153,10 @@ export const emiComparisons = {
   },
   hi: {
     heading: '₹1 लाख के लोन की मासिक किस्त',
-    intro: 'इस उदाहरण में सालाना ब्याज 12% है। कैलकुलेटर में उदाहरण भरने के लिए अवधि चुनें।',
+    intro: `इस उदाहरण में सालाना ब्याज ${emiExample.rate}% है। कैलकुलेटर में उदाहरण भरने के लिए अवधि चुनें।`,
     columns: ['अवधि', 'मासिक किस्त', 'कुल ब्याज'],
     term: (months: number) => `${months} महीने`,
-    useTerm: (months: number) => `₹1 लाख, 12% सालाना ब्याज, ${months} महीनों का हिसाब लगाएँ`,
+    useTerm: (months: number) => `₹1 लाख, ${emiExample.rate}% सालाना ब्याज, ${months} महीनों का हिसाब लगाएँ`,
     note: 'रकम नज़दीकी रुपये में दिखाई गई है। इसमें शुल्क और टैक्स शामिल नहीं हैं। ब्याज दर सिर्फ़ उदाहरण है।',
     video: '25 सेकंड में समझें कि अवधि से किस्त कैसे बदलती है',
     smallerLoan: {
