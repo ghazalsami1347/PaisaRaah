@@ -26,7 +26,7 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'Personal loan EMI calculator',
       title: 'Personal Loan EMI Calculator in India',
       label: 'Personal loan EMI calculator',
-      summary: 'Use the PaisaRaah EMI calculator to estimate your monthly personal loan instalment, total interest and repayment. Try the ₹1 lakh example or enter your own figures.',
+      summary: 'Estimate personal loan EMI, total interest and repayment with PaisaRaah. Try the ₹30,000 and ₹1 lakh examples or enter your own figures.',
       sections: [
         ['How to enter an example', 'Enter the amount you want to model in rupees, the annual interest rate as a percentage and the term in months. For a two-year loan, enter 24 months. Adjust one input at a time to see how it changes both the instalment and the total repayment.'],
         ['How to calculate personal loan EMI', 'EMI means equated monthly instalment. For a fixed-rate loan on a reducing balance, the formula is EMI = P × r ÷ [1 − (1 + r)⁻ⁿ]. P is the loan amount, n is the number of monthly instalments and r is the annual percentage interest rate divided by 1,200. At zero interest, divide the loan amount by the number of months.'],
@@ -75,7 +75,7 @@ export const guides: Record<Lang, Record<GuidePage, GuideCopy>> = {
       heading: 'पर्सनल लोन ईएमआई कैलकुलेटर',
       title: 'पर्सनल लोन ईएमआई कैलकुलेटर',
       label: 'पर्सनल लोन ईएमआई कैलकुलेटर',
-      summary: 'PaisaRaah के ईएमआई कैलकुलेटर पर ₹1 लाख के पर्सनल लोन की मासिक किस्त देखें। अपनी रकम, ब्याज और अवधि डालकर कुल ब्याज और भुगतान का अनुमान लगाएँ।',
+      summary: 'PaisaRaah पर ₹30,000 और ₹1 लाख के पर्सनल लोन की मासिक किस्त देखें। अपनी रकम, ब्याज और अवधि डालकर कुल ब्याज और भुगतान का अनुमान लगाएँ।',
       sections: [
         ['अपना उदाहरण कैसे डालें?', 'रुपये में लोन की रकम, प्रतिशत में सालाना ब्याज और महीनों में अवधि भरें। दो साल के लिए 24 महीने डालें। एक बार में एक आंकड़ा बदलकर देखें कि मासिक किस्त और कुल भुगतान पर क्या असर पड़ता है।'],
         ['पर्सनल लोन की ईएमआई कैसे निकालें?', 'ईएमआई का मतलब बराबर मासिक किस्त है। घटती बकाया रकम पर स्थिर ब्याज दर हो तो फ़ॉर्मूला है EMI = P × r ÷ [1 − (1 + r)⁻ⁿ]। P लोन की रकम है, n मासिक किस्तों की संख्या है और r सालाना ब्याज दर के प्रतिशत को 1,200 से भाग देने पर मिलता है। ब्याज शून्य हो तो लोन की रकम को महीनों से बाँटें।'],
@@ -143,6 +143,12 @@ export const emiComparisons = {
     useTerm: (months: number) => `Calculate a ₹1 lakh loan at 12% over ${months} months`,
     note: 'Figures are rounded and exclude fees and taxes. The rate is illustrative.',
     video: 'Watch the 25-second Hindi example',
+    smallerLoan: {
+      heading: '₹30,000 personal loan monthly payment',
+      summary: (rate: number, months: number, monthly: string, interest: string) =>
+        `At ${rate}% annual interest over ${months} months, the estimated EMI is ${monthly} per month. The estimated total interest is ${interest}.`,
+      action: 'Load the ₹30,000 example',
+    },
   },
   hi: {
     heading: '₹1 लाख के लोन की मासिक किस्त',
@@ -152,10 +158,21 @@ export const emiComparisons = {
     useTerm: (months: number) => `₹1 लाख, 12% सालाना ब्याज, ${months} महीनों का हिसाब लगाएँ`,
     note: 'रकम नज़दीकी रुपये में दिखाई गई है। इसमें शुल्क और टैक्स शामिल नहीं हैं। ब्याज दर सिर्फ़ उदाहरण है।',
     video: '25 सेकंड में समझें कि अवधि से किस्त कैसे बदलती है',
+    smallerLoan: {
+      heading: '₹30,000 के पर्सनल लोन की मासिक किस्त',
+      summary: (rate: number, months: number, monthly: string, interest: string) =>
+        `${rate}% सालाना ब्याज और ${months} महीने की अवधि पर अनुमानित मासिक किस्त ${monthly} है। अनुमानित कुल ब्याज ${interest} है।`,
+      action: '₹30,000 का उदाहरण चुनें',
+    },
   },
 } satisfies Record<Lang, {
   heading: string; intro: string; columns: [string, string, string]; term: (months: number) => string;
   useTerm: (months: number) => string; note: string; video: string;
+  smallerLoan: {
+    heading: string;
+    summary: (rate: number, months: number, monthly: string, interest: string) => string;
+    action: string;
+  };
 }>;
 
 export const loanFeeExamples = {

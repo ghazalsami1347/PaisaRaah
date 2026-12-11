@@ -198,6 +198,7 @@ h3 { line-height: 1.02; }
 .calculator-control input[type='number'] { min-width: 0; width: clamp(6rem, 12vw, 8.1rem); padding: .49rem .65rem; appearance: textfield; border: 1px solid #d7bbffa0; border-radius: .18rem; background: #160f3473; color: var(--paper); text-align: end; }
 .calculator-control input[type='number']::-webkit-inner-spin-button { appearance: none; }
 .calculator-control input[type='range'] { display: block; width: 100%; height: 2.75rem; accent-color: var(--yellow); cursor: pointer; }
+.emi-amount-limit { margin-top: -.25rem; font-size: .82rem; }
 .calculator-output { min-width: 0; background: var(--yellow); color: var(--ink); padding: clamp(1.25rem, 4.2vw, 3.4rem); }
 .calculator-output dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .95rem; }
 .calculator-output dl div:first-child { grid-column: 1 / -1; padding-bottom: .95rem; border-bottom: 1px dashed #19112e9e; }
@@ -218,6 +219,7 @@ h3 { line-height: 1.02; }
 .emi-comparison tbody th { padding-block: .35rem; }
 .emi-comparison button { min-height: 2.75rem; padding: .25rem .6rem; border: 1px solid var(--yellow); border-radius: .22rem; color: var(--yellow); font-weight: 800; }
 .emi-comparison button:hover { background: var(--yellow); color: var(--night); }
+.emi-example-action { margin-block: .75rem; }
 .example-note { font-size: .86rem; }
 
 .faq { background: var(--paper); color: var(--purple); }
